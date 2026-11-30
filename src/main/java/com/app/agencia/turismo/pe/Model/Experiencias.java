@@ -1,4 +1,6 @@
 package com.app.agencia.turismo.pe.Model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -7,6 +9,7 @@ import java.util.List;
 @Entity
 @Table(name = "experiencias")
 public class Experiencias {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -14,20 +17,15 @@ public class Experiencias {
     @Column(name = "nombre", nullable = false)
     private String nombre;
 
-    @OneToMany(mappedBy = "experiencia")
+    @OneToMany(mappedBy = "experiencias", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Salidas> salidas = new ArrayList<>();
 
-    public Experiencias(){
+    public Experiencias() {
     }
 
-    public Experiencias(String nombre){
+    public Experiencias(String nombre) {
         this.nombre = nombre;
-    }
-
-    public Experiencias(Long id, String nombre, List<Salidas> salidas) {
-        this.id = id;
-        this.nombre = nombre;
-        this.salidas = salidas != null ? salidas : new ArrayList<>();
     }
 
     public Long getId() {

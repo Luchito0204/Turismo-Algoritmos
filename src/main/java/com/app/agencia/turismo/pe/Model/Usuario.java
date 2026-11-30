@@ -17,7 +17,7 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(String nombre, Reserva reserva) {
+    public Usuario(String nombre, String apellido) {
         this.nombre = nombre;
         this.apellido = apellido;
     }

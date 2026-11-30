@@ -7,5 +7,5 @@ import java.util.List;
 
 @Repository
 public interface SalidasRepository extends JpaRepository<Salidas, Long> {
-    List<Salidas> findByExperienciaId(Long experienciaId);
+    List<Salidas> findByExperiencias_Id(Long experienciaId);
 }

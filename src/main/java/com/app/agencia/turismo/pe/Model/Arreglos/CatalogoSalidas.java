@@ -98,4 +98,14 @@ public class CatalogoSalidas {
         System.arraycopy(elementos, 0, nuevoArreglo, 0, tamanio);
         elementos = nuevoArreglo;
     }
+
+    public List<Salidas> listarTodas() {
+        List<Salidas> resultado = new ArrayList<>();
+        for (int i = 0; i < tamanio; i++) {
+            if (elementos[i] != null) {
+                resultado.add(elementos[i]);
+            }
+        }
+        return resultado;
+    }
 }

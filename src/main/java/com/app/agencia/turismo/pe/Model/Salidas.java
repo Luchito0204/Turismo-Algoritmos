@@ -23,7 +23,7 @@ public class Salidas {
     @Column(name = "cupo_ocupado", nullable = false)
     private Integer cupoOcupado=0;
 
-    public Salidas(Experiencias experiencia, LocalDateTime fechaSalida, Integer cupoMaximo){
+    public Salidas(){
     }
 
     public Salidas(Experiencias experiencias, LocalDateTime fechaSalida, Integer cupoMaximo, Integer cupoOcupado) {

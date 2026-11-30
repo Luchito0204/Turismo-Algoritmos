@@ -89,6 +89,19 @@ public class ArbolBinarioBusqueda {
         }
     }
 
+    public List<Salidas> listarInOrden() {
+        List<Salidas> resultado = new ArrayList<>();
+        inOrdenRec(this.raiz, resultado);
+        return resultado;
+    }
+
+    public void eliminar(Long idSalidas) {
+        if (idSalidas == null) {
+            return;
+        }
+        this.raiz = eliminarRec(this.raiz, idSalidas);
+    }
+
     public void limpiar(){
         this.raiz = null;
     }

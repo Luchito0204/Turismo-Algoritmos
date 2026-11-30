@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agencia Turismo</title>
+    <style>
+        :root {
+            --bg: #14110f;
+            --panel: #1f1a17;
+            --panel-2: #29221e;
+            --border: #3a3029;
+            --text: #f3ede6;
+            --muted: #b5a89a;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --accent-soft: rgba(217, 119, 6, 0.16);
+            --green: #16a34a;
+            --green-soft: rgba(22, 163, 74, 0.16);
+            --sand: #eab308;
+            --sand-soft: rgba(234, 179, 8, 0.15);
+            --plum: #c084fc;
+            --plum-soft: rgba(192, 132, 252, 0.15);
+            --danger: #dc2626;
+            --danger-soft: rgba(220, 38, 38, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px 26px 40px;
+        }
+
+        .container { max-width: 1420px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            display: grid;
+            place-items: center;
+            color: #fbbf24;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-title { font-size: 18px; font-weight: 700; color: var(--text); }
+
+        .conn-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(22, 163, 74, 0.4);
+            background: var(--green-soft);
+            color: #86efac;
+        }
+
+        .status-pill.offline {
+            border-color: rgba(217, 119, 6, 0.45);
+            background: var(--accent-soft);
+            color: #fcd34d;
+        }
+
+        input, select, button {
+            font-family: inherit;
+            font-size: 13px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: 0.15s ease;
+        }
+
+        input, select {
+            background: var(--bg);
+            color: var(--text);
+            padding: 8px 11px;
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: var(--accent); }
+
+        button {
+            background: var(--panel-2);
+            color: var(--text);
+            padding: 8px 13px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover { background: #362c26; }
+
+        button.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #14110f;
+        }
+
+        button.primary:hover { background: var(--accent-hover); color: #fff; }
+
+        button.success {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        button.success:hover { background: #15803d; }
+
+        button.active-tab {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #14110f;
+        }
+
+        button.danger {
+            background: var(--danger-soft);
+            border-color: rgba(220, 38, 38, 0.4);
+            color: #fca5a5;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        button.danger:hover { background: rgba(220, 38, 38, 0.28); }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+        .kpi-value { font-size: 24px; font-weight: 800; }
+
+        .kpi-amber { color: #fbbf24; }
+        .kpi-green { color: #4ade80; }
+        .kpi-sand { color: #facc15; }
+        .kpi-plum { color: #d8b4fe; }
+        .kpi-cream { color: #f5d0a9; }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+        .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+        .form-stack { display: flex; flex-direction: column; gap: 8px; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+            align-items: start;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--panel-2);
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr:hover { background: rgba(58, 48, 41, 0.35); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .pill-act {
+            background: var(--sand-soft);
+            color: #fde047;
+            border: 1px solid rgba(234, 179, 8, 0.35);
+        }
+
+        .pill-cola {
+            background: var(--plum-soft);
+            color: #e9d5ff;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+        }
+
+        .pill-conf {
+            background: var(--green-soft);
+            color: #86efac;
+            border: 1px solid rgba(22, 163, 74, 0.35);
+        }
+
+        .pill-canc {
+            background: var(--danger-soft);
+            color: #fca5a5;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+        }
+
+        .console-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 260px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .log-ok { color: #86efac; }
+        .log-err { color: #fca5a5; }
+        .log-info { color: #fcd34d; }
+
+        @media (max-width: 1250px) {
+            .forms-grid, .bottom-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpis { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 950px) {
+            .forms-grid, .main-grid, .bottom-grid, .kpis { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">AT</div>
+            <div class="brand-title">Agencia Turismo</div>
+        </div>
+
+        <div class="conn-controls">
+            <span id="badgeEstado" class="status-pill">Backend (:8080)</span>
+            <button id="btnSimular" onclick="alternarSimulacion()">Simular sin API</button>
+            <button class="primary" onclick="cargarTodo()">Sincronizar Todo</button>
+        </div>
+    </header>
+
+    <section class="kpis">
+        <div class="kpi-card">
+            <div class="kpi-label">Usuarios</div>
+            <div id="kpiUsuarios" class="kpi-value kpi-cream">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Experiencias</div>
+            <div id="kpiExperiencias" class="kpi-value kpi-amber">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Salidas (ABB / Catálogo)</div>
+            <div id="kpiSalidas" class="kpi-value kpi-green">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Reservas Activas</div>
+            <div id="kpiReservas" class="kpi-value kpi-sand">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">En Cola de Espera</div>
+            <div id="kpiCola" class="kpi-value kpi-plum">0</div>
+        </div>
+    </section>
+
+    <section class="forms-grid">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">1. Crear Usuario</h2>
+                    <div class="card-sub">Nombre y apellido</div>
+                </div>
+            </div>
+            <form class="form-stack" onsubmit="crearUsuario(event)">
+                <input id="usrNombre" type="text" placeholder="Nombre (Ej: Luis)" required />
+                <input id="usrApellido" type="text" placeholder="Apellido (Ej: Donayre)" required />
+                <button type="submit" class="primary">Guardar Usuario</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">2. Crear Experiencia</h2>
+                    <div class="card-sub">Nombre de la experiencia</div>
+                </div>
+            </div>
+            <form class="form-stack" onsubmit="crearExperiencia(event)">
+                <input id="expNombre" type="text" placeholder="Nombre (Ej: Paracas)" required />
+                <button type="submit" class="primary">Guardar Experiencia</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">3. Registrar Salida</h2>
+                    <div class="card-sub">Experiencia, fecha y cupo máximo</div>
+                </div>
+            </div>
+            <form class="form-stack" onsubmit="crearSalida(event)">
+                <select id="salExperienciaId" required>
+                    <option value="">Selecciona experiencia...</option>
+                </select>
+                <input id="salFecha" type="datetime-local" required />
+                <input id="salCupoMax" type="number" min="1" placeholder="Cupo máximo (Ej: 10)" required />
+                <button type="submit" class="success">Crear Salida</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">4. Reservar / Cola de Espera</h2>
+                    <div class="card-sub">Si no hay cupo, pasa a ColaEspera</div>
+                </div>
+            </div>
+            <form class="form-stack" onsubmit="procesarReserva(event)">
+                <select id="resUsuarioId" required>
+                    <option value="">Selecciona usuario...</option>
+                </select>
+                <select id="resSalidaId" required>
+                    <option value="">Selecciona salida...</option>
+                </select>
+                <button type="submit" class="primary">Procesar Reserva</button>
+                <button type="button" onclick="cancelarReservaUI()">Cancelar Reserva por ID</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="main-grid">
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Salidas</h2>
+                    <div class="card-sub">ABB In-Orden o Catálogo</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button id="btnTabAbb" class="active-tab" onclick="cambiarFuente('abb')">ABB In-Orden</button>
+                    <button id="btnTabCat" onclick="cambiarFuente('catalogo')">Catálogo</button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input id="fechaFiltro" type="date" />
+                <button class="primary" onclick="filtrarFecha()">Filtrar Fecha</button>
+                <button onclick="limpiarFiltros()">Limpiar</button>
+                <input id="idBuscar" type="number" min="1" placeholder="ID ABB" style="width:85px;" />
+                <button onclick="buscarPorIdABB()">Buscar</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Experiencia</th>
+                        <th>Fecha Salida</th>
+                        <th>Cupo</th>
+                        <th>Cola</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoSalidas">
+                    <tr><td colspan="6" style="color:var(--muted);">Cargando salidas...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Respuesta API / Validaciones</h2>
+                    <div class="card-sub">Confirmaciones, cola de espera, cancelaciones y errores</div>
+                </div>
+                <button onclick="limpiarLog()">Limpiar</button>
+            </div>
+            <div id="consolaApi" class="console-box log-info">Listo para operar...</div>
+        </aside>
+    </div>
+
+    <div class="bottom-grid">
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">R06 · Lista Doble (Movimientos)</h2>
+                    <div class="card-sub">Confirmaciones y cancelaciones</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button id="btnRecientes" class="active-tab" onclick="cambiarOrdenMov(true)">Recientes</button>
+                    <button id="btnCrono" onclick="cambiarOrdenMov(false)">Cronológico</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tipo</th>
+                        <th>Salida</th>
+                        <th>Detalle</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoMovimientos">
+                    <tr><td colspan="4" style="color:var(--muted);">Sin movimientos registrados.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Usuarios Registrados</h2>
+                    <div class="card-sub">Disponibles para reservas</div>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoUsuarios">
+                    <tr><td colspan="3" style="color:var(--muted);">Sin usuarios cargados.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Experiencias Registradas</h2>
+                    <div class="card-sub">Base para nuevas salidas</div>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoExperiencias">
+                    <tr><td colspan="2" style="color:var(--muted);">Sin experiencias cargadas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    const BASE_HOST = "http://localhost:8080";
+    const URL_AGENCIA = `${BASE_HOST}/api/agencia`;
+    const RUTA_CREAR_SALIDA = "/salidas";
+    const URL_USUARIOS = `${BASE_HOST}/api/usuarios`;
+    const URL_EXPERIENCIAS = `${BASE_HOST}/api/experiencias`;
+
+    let hostActivo = BASE_HOST;
+    let modoSimulado = false;
+    let fuenteActual = "abb";
+    let recientesPrimero = true;
+
+    let dbMock = {
+        usuarios: [
+            { id: 1, nombre: "Luis", apellido: "Donayre" },
+            { id: 2, nombre: "Juan", apellido: "Carhuayo" },
+            { id: 3, nombre: "Sheyla", apellido: "Jurado" }
+        ],
+        experiencias: [
+            { id: 1, nombre: "Paracas" },
+            { id: 2, nombre: "Huacachina" }
+        ],
+        salidas: [
+            {
+                id: 3,
+                experiencias: { id: 2, nombre: "Huacachina" },
+                fechaSalida: "2026-11-30T17:30:00",
+                cupoMaximo: 2,
+                cupoOcupado: 2
+            }
+        ],
+        reservas: [
+            { id: 1, usuarioId: 1, salidaId: 3, estado: "ACTIVA" },
+            { id: 2, usuarioId: 2, salidaId: 3, estado: "ACTIVA" }
+        ],
+        colaEspera: [],
+        movimientos: []
+    };
+
+    function hora() { return new Date().toTimeString().slice(0, 8); }
+
+    function escapar(v) {
+        return String(v ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function logMsg(texto, tipo = "info") {
+        const box = document.getElementById("consolaApi");
+        const cls = tipo === "ok" ? "log-ok" : tipo === "err" ? "log-err" : "log-info";
+        box.innerHTML += `\n<span class="${cls}">[${hora()}] ${escapar(texto)}</span>`;
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function limpiarLog() {
+        document.getElementById("consolaApi").innerHTML = `<span class="log-info">[${hora()}] Consola limpia.</span>`;
+    }
+
+    function apiAgencia() { return hostActivo + "/api/agencia"; }
+    function apiUsuarios() { return hostActivo + "/api/usuarios"; }
+    function apiExperiencias() { return hostActivo + "/api/experiencias"; }
+
+    function actualizarBadge(ok) {
+        const badge = document.getElementById("badgeEstado");
+        const btn = document.getElementById("btnSimular");
+        const puerto = hostActivo.endsWith(":8081") ? ":8081" : ":8080";
+        if (modoSimulado) {
+            badge.textContent = "Modo Simulado";
+            badge.className = "status-pill offline";
+            btn.textContent = "Usar API Real";
+        } else if (ok) {
+            badge.textContent = `Backend (${puerto})`;
+            badge.className = "status-pill";
+            btn.textContent = "Simular sin API";
+        } else {
+            badge.textContent = "Sin conexión API";
+            badge.className = "status-pill offline";
+            btn.textContent = "Simular sin API";
+        }
+    }
+
+    async function peticion(url, opciones = {}) {
+        try {
+            return await fetch(url, opciones);
+        } catch (err) {
+            if (hostActivo.includes(":8080")) {
+                const altHost = hostActivo.replace(":8080", ":8081");
+                const respAlt = await fetch(url.replace(hostActivo, altHost), opciones);
+                hostActivo = altHost;
+                return respAlt;
+            }
+            throw err;
+        }
+    }
+
+    function llenarSelects(usuarios, experiencias, salidas) {
+        const selExp = document.getElementById("salExperienciaId");
+        selExp.innerHTML = `<option value="">Selecciona experiencia...</option>` +
+            (experiencias || []).map(e => `<option value="${escapar(e.id)}">#${escapar(e.id)} — ${escapar(e.nombre)}</option>`).join("");
+
+        const selUsr = document.getElementById("resUsuarioId");
+        selUsr.innerHTML = `<option value="">Selecciona usuario...</option>` +
+            (usuarios || []).map(u => `<option value="${escapar(u.id)}">#${escapar(u.id)} — ${escapar(u.nombre)} ${escapar(u.apellido ?? "")}</option>`).join("");
+
+        const selSal = document.getElementById("resSalidaId");
+        selSal.innerHTML = `<option value="">Selecciona salida...</option>` +
+            (salidas || []).map(s => {
+                const expNom = s.experiencias?.nombre || "Salida";
+                const disp = Math.max(0, Number(s.cupoMaximo ?? 0) - Number(s.cupoOcupado ?? 0));
+                return `<option value="${escapar(s.id)}">#${escapar(s.id)} — ${escapar(expNom)} (disp: ${disp})</option>`;
+            }).join("");
+    }
+
+    function pintarUsuarios(usuarios) {
+        const tbody = document.getElementById("cuerpoUsuarios");
+        if (!Array.isArray(usuarios) || usuarios.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">No hay usuarios registrados.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = usuarios.map(u => `
+        <tr>
+          <td><strong>#${escapar(u.id)}</strong></td>
+          <td>${escapar(u.nombre)}</td>
+          <td>${escapar(u.apellido ?? "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function pintarExperiencias(experiencias) {
+        const tbody = document.getElementById("cuerpoExperiencias");
+        if (!Array.isArray(experiencias) || experiencias.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="2" style="color:var(--muted);">No hay experiencias registradas.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = experiencias.map(e => `
+        <tr>
+          <td><strong>#${escapar(e.id)}</strong></td>
+          <td>${escapar(e.nombre)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function pintarSalidas(salidas, colaPorSalida = {}) {
+        const tbody = document.getElementById("cuerpoSalidas");
+        if (!Array.isArray(salidas) || salidas.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No hay salidas para mostrar.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = salidas.map(s => {
+            const ocu = Number(s.cupoOcupado ?? 0);
+            const max = Number(s.cupoMaximo ?? 0);
+            const enCola = colaPorSalida[s.id] ?? 0;
+            const expNom = s.experiencias?.nombre || s.experiencias?.titulo || ("Exp #" + (s.experiencias?.id ?? ""));
+            return `
+          <tr>
+            <td><strong>#${escapar(s.id)}</strong></td>
+            <td>${escapar(expNom)}</td>
+            <td>${escapar(String(s.fechaSalida ?? "").replace("T", " "))}</td>
+            <td><span class="pill pill-act">${escapar(ocu)} / ${escapar(max)}</span></td>
+            <td><span class="pill pill-cola">${escapar(enCola)} espera</span></td>
+            <td><button class="danger" onclick="eliminarSalida(${Number(s.id)})">Eliminar</button></td>
+          </tr>
+        `;
+        }).join("");
+    }
+
+    function pintarMovimientos(movimientos) {
+        const tbody = document.getElementById("cuerpoMovimientos");
+        if (!Array.isArray(movimientos) || movimientos.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Sin movimientos registrados.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = movimientos.map(m => {
+            const tipo = String(m.tipo ?? m.tipoMovimiento ?? "");
+            const esCancel = tipo.includes("CANCEL");
+            const badgeClass = esCancel ? "pill-canc" : "pill-conf";
+            const salidaId = m.salidas?.id ?? m.salidaId ?? "-";
+            return `
+          <tr>
+            <td><strong>#${escapar(m.secuencia ?? m.id ?? "-")}</strong></td>
+            <td><span class="pill ${badgeClass}">${escapar(tipo || "MOV")}</span></td>
+            <td>#${escapar(salidaId)}</td>
+            <td>${escapar(m.detalle ?? "")}</td>
+          </tr>
+        `;
+        }).join("");
+    }
+
+    function actualizarKpis(usuarios, experiencias, salidas, totalCola) {
+        document.getElementById("kpiUsuarios").textContent = usuarios.length;
+        document.getElementById("kpiExperiencias").textContent = experiencias.length;
+        document.getElementById("kpiSalidas").textContent = salidas.length;
+        const ocupados = salidas.reduce((acc, s) => acc + Number(s.cupoOcupado ?? 0), 0);
+        document.getElementById("kpiReservas").textContent = ocupados;
+        document.getElementById("kpiCola").textContent = totalCola;
+    }
+
+    async function obtenerColaRealPorSalidas(salidas) {
+        const colaPorSalida = {};
+        let totalCola = 0;
+        const movsDesdeEstados = [];
+
+        await Promise.all((salidas || []).map(async (s) => {
+            try {
+                const resp = await peticion(`${apiAgencia()}/salidas/${encodeURIComponent(s.id)}/estado`);
+                if (resp.ok) {
+                    const estado = await resp.json();
+                    const cant = Array.isArray(estado.colaEspera) ? estado.colaEspera.length : 0;
+                    colaPorSalida[s.id] = cant;
+                    totalCola += cant;
+                    if (Array.isArray(estado.historial)) {
+                        movsDesdeEstados.push(...estado.historial);
+                    }
+                }
+            } catch (_) {}
+        }));
+
+        return { colaPorSalida, totalCola, movsDesdeEstados };
+    }
+
+    async function cargarTodo() {
+        if (modoSimulado) {
+            actualizarBadge(false);
+            const ordenadas = [...dbMock.salidas].sort((a, b) => a.id - b.id);
+            const colaPorSalida = {};
+            for (const c of dbMock.colaEspera) {
+                colaPorSalida[c.salidaId] = (colaPorSalida[c.salidaId] || 0) + 1;
+            }
+            const movsOrdenados = recientesPrimero
+                ? [...dbMock.movimientos].reverse()
+                : [...dbMock.movimientos];
+
+            actualizarKpis(dbMock.usuarios, dbMock.experiencias, dbMock.salidas, dbMock.colaEspera.length);
+            llenarSelects(dbMock.usuarios, dbMock.experiencias, ordenadas);
+            pintarUsuarios(dbMock.usuarios);
+            pintarExperiencias(dbMock.experiencias);
+            pintarSalidas(fuenteActual === "abb" ? ordenadas : dbMock.salidas, colaPorSalida);
+            pintarMovimientos(movsOrdenados);
+            logMsg("Estado sincronizado en Modo Simulado.", "info");
+            return;
+        }
+
+        try {
+            const [rAbb, rUsr, rExp, rMov] = await Promise.all([
+                peticion(apiAgencia() + "/salidas/abb"),
+                peticion(apiUsuarios()).catch(() => null),
+                peticion(apiExperiencias()).catch(() => null),
+                peticion(`${apiAgencia()}/movimientos?recientesPrimero=${recientesPrimero}`).catch(() => null)
+            ]);
+
+            if (!rAbb.ok) throw new Error(`HTTP ${rAbb.status} en /salidas/abb`);
+
+            const salidas = await rAbb.json();
+            const usuarios = (rUsr && rUsr.ok) ? await rUsr.json() : [];
+            const experiencias = (rExp && rExp.ok) ? await rExp.json() : [];
+
+            const { colaPorSalida, totalCola, movsDesdeEstados } = await obtenerColaRealPorSalidas(salidas);
+
+            let movimientos = [];
+            if (rMov && rMov.ok) {
+                movimientos = await rMov.json();
+            } else if (movsDesdeEstados.length > 0) {
+                const mapaUnicos = new Map();
+                for (const m of movsDesdeEstados) mapaUnicos.set(m.id ?? `${m.secuencia}-${m.detalle}`, m);
+                movimientos = Array.from(mapaUnicos.values());
+                if (!recientesPrimero) movimientos.reverse();
+            }
+
+            actualizarBadge(true);
+            actualizarKpis(usuarios, experiencias, salidas, totalCola);
+            llenarSelects(usuarios, experiencias, salidas);
+            pintarUsuarios(usuarios);
+            pintarExperiencias(experiencias);
+            pintarSalidas(salidas, colaPorSalida);
+            pintarMovimientos(movimientos);
+
+            logMsg(`Sincronizado con backend: ${salidas.length} salida(s), ${totalCola} en cola, ${movimientos.length} movimiento(s) R06.`, "ok");
+        } catch (err) {
+            actualizarBadge(false);
+            logMsg(`Error de conexión: ${err.message}. Puedes usar "Simular sin API" para probar todo el flujo.`, "err");
+        }
+    }
+
+    async function crearUsuario(e) {
+        e.preventDefault();
+        const payload = {
+            nombre: document.getElementById("usrNombre").value.trim(),
+            apellido: document.getElementById("usrApellido").value.trim()
+        };
+
+        if (modoSimulado) {
+            const nuevo = { id: Date.now() % 10000, ...payload };
+            dbMock.usuarios.push(nuevo);
+            e.target.reset();
+            logMsg(`Usuario #${nuevo.id} (${nuevo.nombre} ${nuevo.apellido}) creado en simulación.`, "ok");
+            await cargarTodo();
+            return;
+        }
+
+        try {
+            const resp = await peticion(apiUsuarios(), {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || data.message || `HTTP ${resp.status}`);
+            e.target.reset();
+            logMsg(`Usuario creado correctamente (ID #${data.id ?? "?"}).`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al crear usuario: ${err.message}`, "err");
+        }
+    }
+
+    async function crearExperiencia(e) {
+        e.preventDefault();
+        const payload = { nombre: document.getElementById("expNombre").value.trim() };
+
+        if (modoSimulado) {
+            const nueva = { id: Date.now() % 10000, ...payload };
+            dbMock.experiencias.push(nueva);
+            e.target.reset();
+            logMsg(`Experiencia #${nueva.id} (${nueva.nombre}) creada en simulación.`, "ok");
+            await cargarTodo();
+            return;
+        }
+
+        try {
+            const resp = await peticion(apiExperiencias(), {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || data.message || `HTTP ${resp.status}`);
+            e.target.reset();
+            logMsg(`Experiencia "${data.nombre ?? payload.nombre}" registrada.`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al crear experiencia: ${err.message}`, "err");
+        }
+    }
+
+    async function crearSalida(e) {
+        e.preventDefault();
+        const experienciaId = Number(document.getElementById("salExperienciaId").value);
+        const rawFecha = document.getElementById("salFecha").value;
+        const fechaSalida = rawFecha.length === 16 ? rawFecha + ":00" : rawFecha;
+        const cupoMaximo = Number(document.getElementById("salCupoMax").value);
+
+        if (modoSimulado) {
+            const exp = dbMock.experiencias.find(x => x.id === experienciaId);
+            if (!exp) return;
+            const nueva = {
+                id: Math.floor(Math.random() * 90) + 10,
+                experiencias: { id: exp.id, nombre: exp.nombre },
+                fechaSalida,
+                cupoMaximo,
+                cupoOcupado: 0
+            };
+            dbMock.salidas.push(nueva);
+            e.target.reset();
+            logMsg(`Salida #${nueva.id} creada para "${exp.nombre}" con cupo ${cupoMaximo}.`, "ok");
+            await cargarTodo();
+            return;
+        }
+
+        const query = `?experienciaId=${encodeURIComponent(experienciaId)}&fechaSalida=${encodeURIComponent(fechaSalida)}&cupoMaximo=${encodeURIComponent(cupoMaximo)}`;
+
+        try {
+            const resp = await peticion(apiAgencia() + RUTA_CREAR_SALIDA + query, { method: "POST" });
+            const texto = await resp.text();
+            let data = {};
+            try { data = JSON.parse(texto); } catch (_) {}
+            if (!resp.ok) throw new Error(data.error || data.message || texto || `HTTP ${resp.status}`);
+            e.target.reset();
+            logMsg(`Salida #${data.id ?? "?"} registrada correctamente.`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al registrar salida: ${err.message}`, "err");
+        }
+    }
+
+    async function procesarReserva(e) {
+        e.preventDefault();
+        const usuarioId = Number(document.getElementById("resUsuarioId").value);
+        const salidaId = Number(document.getElementById("resSalidaId").value);
+
+        if (modoSimulado) {
+            const usr = dbMock.usuarios.find(u => u.id === usuarioId);
+            const sal = dbMock.salidas.find(s => s.id === salidaId);
+            if (!usr || !sal) return;
+
+            const yaActiva = dbMock.reservas.some(r => r.usuarioId === usuarioId && r.salidaId === salidaId && r.estado === "ACTIVA");
+            if (yaActiva) {
+                logMsg(`Validación: ${usr.nombre} ya tiene una reserva activa en la salida #${salidaId}.`, "err");
+                return;
+            }
+
+            if (sal.cupoOcupado < sal.cupoMaximo) {
+                sal.cupoOcupado += 1;
+                const resId = Math.floor(Math.random() * 900) + 200;
+                dbMock.reservas.push({ id: resId, usuarioId, salidaId, estado: "ACTIVA" });
+                dbMock.movimientos.push({
+                    secuencia: dbMock.movimientos.length + 1,
+                    tipo: "CONFIRMACION",
+                    salidaId,
+                    detalle: `Reserva confirmada para ${usr.nombre} ${usr.apellido}`
+                });
+                logMsg(`RESERVA_CONFIRMADA (#${resId}) para ${usr.nombre} ${usr.apellido} en salida #${salidaId}.`, "ok");
+            } else {
+                const yaEnCola = dbMock.colaEspera.some(c => c.usuarioId === usuarioId && c.salidaId === salidaId);
+                if (yaEnCola) {
+                    logMsg(`Validación: ${usr.nombre} ya está en la cola de espera de la salida #${salidaId}.`, "err");
+                    return;
+                }
+                const pos = dbMock.colaEspera.filter(c => c.salidaId === salidaId).length + 1;
+                dbMock.colaEspera.push({ id: Date.now() % 10000, usuarioId, salidaId, pos });
+                logMsg(`ENCOLADO_EN_ESPERA: ${usr.nombre} ${usr.apellido} quedó en posición #${pos} de la salida #${salidaId}.`, "info");
+            }
+            await cargarTodo();
+            return;
+        }
+
+        try {
+            const query = `?usuarioId=${encodeURIComponent(usuarioId)}&salidaId=${encodeURIComponent(salidaId)}`;
+            const resp = await peticion(apiAgencia() + "/reservas" + query, { method: "POST" });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || data.message || `HTTP ${resp.status}`);
+            logMsg(`Resultado reserva: ${JSON.stringify(data)}`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al procesar reserva: ${err.message}`, "err");
+        }
+    }
+
+    async function cancelarReservaUI() {
+        const idTexto = prompt("Ingresa el ID de la reserva a cancelar:");
+        if (!idTexto) return;
+        const reservaId = Number(idTexto);
+
+        if (modoSimulado) {
+            const res = dbMock.reservas.find(r => r.id === reservaId && r.estado === "ACTIVA");
+            if (!res) {
+                logMsg(`No se encontró reserva ACTIVA #${reservaId}.`, "err");
+                return;
+            }
+            res.estado = "CANCELADA";
+            const usrCanc = dbMock.usuarios.find(u => u.id === res.usuarioId);
+            dbMock.movimientos.push({
+                secuencia: dbMock.movimientos.length + 1,
+                tipo: "CANCELACION",
+                salidaId: res.salidaId,
+                detalle: `Reserva cancelada de ${usrCanc ? usrCanc.nombre + " " + usrCanc.apellido : "Usuario #" + res.usuarioId}`
+            });
+
+            const sal = dbMock.salidas.find(s => s.id === res.salidaId);
+            const siguiente = dbMock.colaEspera.find(c => c.salidaId === res.salidaId);
+            if (siguiente) {
+                dbMock.colaEspera = dbMock.colaEspera.filter(c => c.id !== siguiente.id);
+                dbMock.reservas.push({ id: Math.floor(Math.random() * 900) + 500, usuarioId: siguiente.usuarioId, salidaId: res.salidaId, estado: "ACTIVA" });
+                const usrSig = dbMock.usuarios.find(u => u.id === siguiente.usuarioId);
+                dbMock.movimientos.push({
+                    secuencia: dbMock.movimientos.length + 1,
+                    tipo: "CONFIRMACION",
+                    salidaId: res.salidaId,
+                    detalle: `Cupo reasignado desde espera a ${usrSig ? usrSig.nombre + " " + usrSig.apellido : "Usuario #" + siguiente.usuarioId}`
+                });
+                logMsg(`CANCELADA_Y_REASIGNADA: reserva #${reservaId} cancelada; cupo reasignado.`, "ok");
+            } else if (sal) {
+                sal.cupoOcupado = Math.max(0, sal.cupoOcupado - 1);
+                logMsg(`CANCELADA_CUPO_LIBERADO: reserva #${reservaId} cancelada; cupo liberado.`, "ok");
+            }
+            await cargarTodo();
+            return;
+        }
+
+        try {
+            const resp = await peticion(`${apiAgencia()}/reservas/${encodeURIComponent(reservaId)}/cancelar`, { method: "PUT" });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || data.message || `HTTP ${resp.status}`);
+            logMsg(`Cancelación: ${JSON.stringify(data)}`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al cancelar reserva: ${err.message}`, "err");
+        }
+    }
+
+    function cambiarFuente(fuente) {
+        fuenteActual = fuente;
+        document.getElementById("btnTabAbb").className = fuente === "abb" ? "active-tab" : "";
+        document.getElementById("btnTabCat").className = fuente === "catalogo" ? "active-tab" : "";
+        cargarTodo();
+    }
+
+    function cambiarOrdenMov(recientes) {
+        recientesPrimero = recientes;
+        document.getElementById("btnRecientes").className = recientes ? "active-tab" : "";
+        document.getElementById("btnCrono").className = !recientes ? "active-tab" : "";
+        cargarTodo();
+    }
+
+    async function filtrarFecha() {
+        const fecha = document.getElementById("fechaFiltro").value;
+        if (modoSimulado) {
+            const filtradas = fecha ? dbMock.salidas.filter(s => String(s.fechaSalida ?? "").startsWith(fecha)) : dbMock.salidas;
+            pintarSalidas(filtradas);
+            logMsg(`Filtro simulado (${fecha || "todas"}): ${filtradas.length} salida(s).`, "info");
+            return;
+        }
+        try {
+            const q = fecha ? `?fecha=${encodeURIComponent(fecha)}` : "";
+            const resp = await peticion(apiAgencia() + "/salidas/catalogo" + q);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const datos = await resp.json();
+            pintarSalidas(datos);
+            logMsg(`Filtro aplicado (${fecha || "todas"}) -> ${datos.length} salida(s).`, "ok");
+        } catch (err) {
+            logMsg(`Error al filtrar: ${err.message}`, "err");
+        }
+    }
+
+    async function limpiarFiltros() {
+        document.getElementById("fechaFiltro").value = "";
+        document.getElementById("idBuscar").value = "";
+        await cargarTodo();
+    }
+
+    async function buscarPorIdABB() {
+        const id = document.getElementById("idBuscar").value.trim();
+        if (!id) return;
+        if (modoSimulado) {
+            const found = dbMock.salidas.find(s => String(s.id) === id);
+            if (!found) { logMsg(`No existe salida #${id} en el ABB simulado.`, "err"); return; }
+            pintarSalidas([found]);
+            logMsg(`Salida #${id} encontrada en ABB.`, "ok");
+            return;
+        }
+        try {
+            const resp = await peticion(`${apiAgencia()}/salidas/abb/${encodeURIComponent(id)}`);
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+            pintarSalidas([data]);
+            logMsg(`Salida #${id} encontrada en ABB.`, "ok");
+        } catch (err) {
+            logMsg(`Error en búsqueda ABB: ${err.message}`, "err");
+        }
+    }
+
+    async function eliminarSalida(id) {
+        if (modoSimulado) {
+            const tieneActivas = dbMock.reservas.some(r => r.salidaId === id && r.estado === "ACTIVA");
+            const tieneCola = dbMock.colaEspera.some(c => c.salidaId === id);
+            if (tieneActivas || tieneCola) {
+                logMsg(`No se puede eliminar salida #${id}: tiene reservas activas o solicitudes en cola.`, "err");
+                return;
+            }
+            dbMock.salidas = dbMock.salidas.filter(s => s.id !== id);
+            logMsg(`Salida #${id} eliminada en simulación.`, "ok");
+            await cargarTodo();
+            return;
+        }
+
+        try {
+            const resp = await peticion(`${apiAgencia()}/salidas/${encodeURIComponent(id)}`, { method: "DELETE" });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || data.message || `HTTP ${resp.status}`);
+            logMsg(data.mensaje || `Salida #${id} eliminada.`, "ok");
+            await cargarTodo();
+        } catch (err) {
+            logMsg(`Error al eliminar salida #${id}: ${err.message}`, "err");
+        }
+    }
+
+    function alternarSimulacion() {
+        modoSimulado = !modoSimulado;
+        cargarTodo();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        cargarTodo();
+    });
+</script>
+</body>
+</html>
