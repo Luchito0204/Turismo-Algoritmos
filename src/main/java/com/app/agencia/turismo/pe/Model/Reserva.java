@@ -6,21 +6,26 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "reserva")
 public class Reserva {
+
+    public enum EstadoReserva {
+        ACTIVA, CANCELADA
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    Usuario usuario;
+    @ManyToOne (optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
-    @ManyToOne
-    @JoinColumn(name = "experiencias_id")
-    Experiencias experiencias;
+    @ManyToOne (optional = false)
+    @JoinColumn(name = "estado", nullable = false)
+    private EstadoReserva estado;
 
-    @ManyToOne
-    @JoinColumn(name = "salidas_id")
-    Salidas salidas;
+    @ManyToOne (optional = false)
+    @JoinColumn(name = "salidas_id", nullable = false)
+    private Salidas salidas;
 
     @Column(name = "fecha_reserva", nullable = false)
     private LocalDateTime fechaReserva;
@@ -28,10 +33,9 @@ public class Reserva {
     public Reserva() {
     }
 
-    public Reserva(Long id, Usuario usuario, Experiencias experiencias, Salidas salidas, LocalDateTime fechaReserva) {
-        this.id = id;
+    public Reserva(Usuario usuario, EstadoReserva estado, Salidas salidas, LocalDateTime fechaReserva) {
         this.usuario = usuario;
-        this.experiencias = experiencias;
+        this.estado = estado;
         this.salidas = salidas;
         this.fechaReserva = fechaReserva;
     }
@@ -52,12 +56,12 @@ public class Reserva {
         this.usuario = usuario;
     }
 
-    public Experiencias getExperiencias() {
-        return experiencias;
+    public EstadoReserva getEstado() {
+        return estado;
     }
 
-    public void setExperiencias(Experiencias experiencias) {
-        this.experiencias = experiencias;
+    public void setEstado(EstadoReserva estado) {
+        this.estado = estado;
     }
 
     public Salidas getSalidas() {

@@ -1,5 +1,7 @@
 package com.app.agencia.turismo.pe.Model;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -8,15 +10,24 @@ public class Experiencias {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "nombre", nullable = false)
     private String nombre;
 
     @OneToMany(mappedBy = "experiencia")
-    private List<Salidas> salidas;
+    private List<Salidas> salidas = new ArrayList<>();
+
+    public Experiencias(){
+    }
+
+    public Experiencias(String nombre){
+        this.nombre = nombre;
+    }
 
     public Experiencias(Long id, String nombre, List<Salidas> salidas) {
         this.id = id;
         this.nombre = nombre;
-        this.salidas = salidas;
+        this.salidas = salidas != null ? salidas : new ArrayList<>();
     }
 
     public Long getId() {

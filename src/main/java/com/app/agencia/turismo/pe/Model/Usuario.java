@@ -11,17 +11,15 @@ public class Usuario {
     @Column (name = "Nombre", nullable = false)
     private String nombre;
 
-    @ManyToOne
-    @JoinColumn(name = "reserva_id")
-    Reserva reserva;
+    @Column (name = "Apellido", nullable = false)
+    private String apellido;
 
     public Usuario() {
     }
 
-    public Usuario(Long id, String nombre, Reserva reserva) {
-        this.id = id;
+    public Usuario(String nombre, Reserva reserva) {
         this.nombre = nombre;
-        this.reserva = reserva;
+        this.apellido = apellido;
     }
 
     public Long getId() {
@@ -40,11 +38,11 @@ public class Usuario {
         this.nombre = nombre;
     }
 
-    public Reserva getReserva() {
-        return reserva;
+    public String getApellido() {
+        return apellido;
     }
 
-    public void setReserva(Reserva reserva) {
-        this.reserva = reserva;
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
     }
 }

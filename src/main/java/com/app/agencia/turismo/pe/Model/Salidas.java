@@ -10,20 +10,27 @@ public class Salidas {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    Usuario usuario;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "experiencias_id", nullable = false)
+    private Experiencias experiencias;
 
     @Column(name = "fecha_salida", nullable = false)
     private LocalDateTime fechaSalida;
 
-    public Salidas(){
+    @Column(name= "cupo_maximo", nullable = false)
+    private Integer cupoMaximo;
+
+    @Column(name = "cupo_ocupado", nullable = false)
+    private Integer cupoOcupado=0;
+
+    public Salidas(Experiencias experiencia, LocalDateTime fechaSalida, Integer cupoMaximo){
     }
 
-    public Salidas(Long id, Usuario usuario, LocalDateTime fechaSalida) {
-        this.id = id;
-        this.usuario = usuario;
+    public Salidas(Experiencias experiencias, LocalDateTime fechaSalida, Integer cupoMaximo, Integer cupoOcupado) {
+        this.experiencias = experiencias;
         this.fechaSalida = fechaSalida;
+        this.cupoMaximo = cupoMaximo;
+        this.cupoOcupado = cupoOcupado;
     }
 
     public Long getId() {
@@ -34,12 +41,12 @@ public class Salidas {
         this.id = id;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Experiencias getExperiencias() {
+        return experiencias;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setExperiencias(Experiencias experiencias) {
+        this.experiencias = experiencias;
     }
 
     public LocalDateTime getFechaSalida() {
@@ -48,5 +55,21 @@ public class Salidas {
 
     public void setFechaSalida(LocalDateTime fechaSalida) {
         this.fechaSalida = fechaSalida;
+    }
+
+    public Integer getCupoMaximo() {
+        return cupoMaximo;
+    }
+
+    public void setCupoMaximo(Integer cupoMaximo) {
+        this.cupoMaximo = cupoMaximo;
+    }
+
+    public Integer getCupoOcupado() {
+        return cupoOcupado;
+    }
+
+    public void setCupoOcupado(Integer cupoOcupado) {
+        this.cupoOcupado = cupoOcupado;
     }
 }
