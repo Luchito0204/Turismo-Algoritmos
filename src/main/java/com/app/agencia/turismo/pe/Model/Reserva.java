@@ -19,7 +19,7 @@ public class Reserva {
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
-    @ManyToOne (optional = false)
+    @Enumerated(EnumType.STRING)
     @JoinColumn(name = "estado", nullable = false)
     private EstadoReserva estado;
 
